@@ -11,7 +11,7 @@ clean:
 	@GOOS=linux go clean -i -x ./...
 
 .PHONY: build
-build: compile
+build:
 	@echo "==> Building docker image $(DOCKER_IMAGE)"
 	@docker build --build-arg GOVERSION=$(GO_VERSION) -t $(DOCKER_IMAGE) .
 
@@ -25,6 +25,7 @@ push:
 publish: clean build push
 
 .PHONY: test
+test:
 	@dev/test
 
 .PHONY: bump-version
